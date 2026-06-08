@@ -1,3 +1,0 @@
-直接自己写一个，需要的功能就是漏洞的管理加资产及组件的管理，加用户的角色管理，只要注意添加漏洞支持表格导入加直接编辑添加，需要可以直接粘贴图片，从剪切板
-可以借鉴https://github.com/VulnMain/VulnMainProject和 https://github.com/infobyte/faraday/ 使用docker搭建，我最终运行的主机是离线的。需要打包好直接load使用无需联网
-1
