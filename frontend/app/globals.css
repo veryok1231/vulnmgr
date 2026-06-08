@@ -1,0 +1,16 @@
+html, body { padding: 0; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+
+.vuln-md { line-height: 1.7; color: #333; }
+.vuln-md h1, .vuln-md h2, .vuln-md h3 { margin-top: 1em; margin-bottom: 0.5em; }
+.vuln-md code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: Menlo, monospace; }
+.vuln-md pre { background: #f5f5f5; padding: 12px; border-radius: 6px; overflow-x: auto; }
+.vuln-md pre code { background: transparent; padding: 0; }
+.vuln-md img { max-width: 100%; border-radius: 4px; margin: 4px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.vuln-md table { border-collapse: collapse; }
+.vuln-md table td, .vuln-md table th { border: 1px solid #eee; padding: 6px 10px; }
+.vuln-md blockquote { border-left: 4px solid #ddd; padding-left: 12px; color: #666; margin-left: 0; }
+
+.paste-hint { background: #fafafa; border: 1px dashed #d9d9d9; border-radius: 6px; padding: 12px; color: #888; text-align: center; font-size: 12px; }
+.paste-hint:hover { border-color: #1677ff; color: #1677ff; }

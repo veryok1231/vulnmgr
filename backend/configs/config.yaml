@@ -1,0 +1,30 @@
+# VulnMgr 后端配置
+# 可被环境变量覆盖：DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, APP_PORT, JWT_SECRET, JWT_EXPIRE_HOURS, UPLOAD_DIR, MAX_UPLOAD_MB
+
+app:
+  port: 8080
+  mode: debug   # debug | release
+
+database:
+  driver: mysql # mysql | sqlite
+  host: localhost
+  port: 3306
+  user: vulnmgr
+  password: vulnpass
+  name: vulnmgr
+  # sqlite 路径（当 driver=sqlite 时使用）
+  sqlite_path: ./data.db
+
+jwt:
+  secret: "change-me-please"
+  expire_hours: 72
+
+upload:
+  dir: ./uploads
+  max_mb: 20
+
+# 默认管理员（首次启动时种子）
+admin:
+  username: admin
+  password: admin123
+  email: admin@vulnmgr.local

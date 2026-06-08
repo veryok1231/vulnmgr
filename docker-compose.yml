@@ -1,0 +1,70 @@
+version: "3.9"
+# 注意：version 字段在 docker compose v2 中已废弃，可直接删除；保留仅为兼容 v1
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: vulnmgr-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-vulnmgr}
+      MYSQL_USER: ${MYSQL_USER:-vulnmgr}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-vulnpass}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-rootpass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vulnmgr-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER:-vulnmgr}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-vulnpass}
+      DB_NAME: ${MYSQL_DATABASE:-vulnmgr}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      JWT_EXPIRE_HOURS: ${JWT_EXPIRE_HOURS:-72}
+      UPLOAD_DIR: /app/uploads
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+    volumes:
+      - ./uploads:/app/uploads
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:8080/api}
+        API_TARGET: ${API_TARGET:-http://backend:8080}
+    container_name: vulnmgr-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:8080/api}
+      API_TARGET: http://backend:8080
+    ports:
+      - "3000:3000"
+
+volumes:
+  mysql_data:

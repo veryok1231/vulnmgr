@@ -1,0 +1,32 @@
+# Backend
+backend/bin/
+backend/*.test
+backend/*.out
+backend/coverage
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.env*.local
+
+# 上传的图片内容（保留目录结构）
+uploads/images/*
+uploads/files/*
+!uploads/images/.gitkeep
+!uploads/files/.gitkeep
+
+# 离线部署包（不提交）
+dist/
+vulnmgr-offline-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

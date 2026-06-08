@@ -1,0 +1,4 @@
+title,severity,asset,description,poc,solution,cve,cwe,status,assignee,tags
+SQL注入-登录绕过,critical,https://example.com,"登录接口 username 参数未过滤,存在 SQL 注入","POST /login username=admin' or '1'='1' --","使用预编译 SQL,加 WAF 规则",CVE-2024-12345,CWE-89,open,zhangsan,owasp top10,高危
+任意文件上传,high,https://example.com,"/upload 接口未校验后缀","上传 shell.php","白名单后缀+重命名+存储到非 web 目录",CVE-2024-23456,CWE-434,open,lisi,文件上传
+XSS 反射型,medium,https://example.com,"搜索参数未转义","/search?q=<script>alert(1)</script>","对输出 HTML 实体编码",CVE-2024-34567,CWE-79,fixed,wangwu,XSS
